@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dinossauros - !dino</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+    }
+
+    header {
+      background: #8b0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      color: #8b0000;
+      margin-bottom: 20px;
+    }
+
+    .dino-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      width: 250px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #8b0000;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+    }
+
+    .card button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      background-color: #8b0000;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .card button:hover {
+      background-color: #a00000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #fafafa;
+      border-top: 1px solid #ddd;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>!Dino</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre Nós</a>
+    <a href="dinos.html">Dinossauros</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Aquáticos -->
+  <section id="aquaticos">
+    <h2>Aquáticos</h2>
+    <div class="dino-cards">
+      <div class="card">
+        <img src="https://pm1.narvii.com/7618/cf5e774cdbaa2599524b2673e7e674a397df0882r1-1920-1102v2_hq.jpg" alt="Mosasauro">
+        <h3>Mosasauro</h3>
+        <p>Um dinossauro aquático gigante, predador das águas profundas.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+      <div class="card">
+        <img src="https://pm1.narvii.com/6348/fced6305c5ee5f48ec99fba7b2fc21cc8872f292_hq.jpg" alt="Plesiossauro">
+        <h3>Plesiossauro</h3>
+        <p>Pescoço longo e nadadeiras poderosas, ótimo nadador.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voadores -->
+  <section id="voadores">
+    <h2>Voadores</h2>
+    <div class="dino-cards">
+      <div class="card">
+        <img src="https://static.independent.co.uk/2020/10/28/17/pterosaur-stock-photo.jpg" alt="Pterodáctilo">
+        <h3>Pterodáctilo</h3>
+        <p>Capaz de voar longas distâncias com suas asas enormes.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+      <div class="card">
+        <img src="https://cdn.sci.news/images/enlarge9/image_10346e-Quetzalcoatlus-northropi.jpg" alt="Quetzalcoatlus">
+        <h3>Quetzalcoatlus</h3>
+        <p>Um dos maiores dinossauros voadores conhecidos.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terrestres -->
+  <section id="terrestres">
+    <h2>Terrestres</h2>
+    <div class="dino-cards">
+      <div class="card">
+        <img src="https://scitechdaily.com/images/Tyrannosaurus-rex-Dinosaur.jpg" alt="T-Rex">
+        <h3>Tyrannosaurus Rex</h3>
+        <p>Predador terrestre poderoso e icônico, tem um dos maiores dentes.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+      <div class="card">
+        <img src="https://th.bing.com/th/id/OIP.R-SRWZ8SwaXsLJ7GdHbCzgHaE1?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Triceratops">
+        <h3>Triceratops</h3>
+        <p>Herbívoro com três chifres e grande proteção corporal.</p>
+        <button onclick="window.location.href='checkout.html'">Contratar</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 !dino — Todos os direitos reservados</p>
+  <img 
+    src="https://1papacaio.com.br/images/sala-de-aula/pesquisa/ciencias/reino-animal/fotos-dinossauros/dinossauro_1280.jpg" 
+    alt="Dinossauro Realista" 
+    style="max-width:150px; height:auto; margin-top:10px; border-radius:8px;"
+  />
+</footer>
+
+</body>
+</html>

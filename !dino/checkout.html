@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - !dino</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-image: url('https://images.unsplash.com/photo-1601758123927-1964c7c7c9b5?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      background-color: rgba(139, 0, 0, 0.9);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    label, select, textarea, input, button {
+      display: block;
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #8b0000;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #a00000;
+    }
+
+    .alert {
+      color: red;
+      margin: 10px 0;
+      font-weight: bold;
+    }
+
+    #cartItems div {
+      margin-bottom: 5px;
+    }
+
+    #summary {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background-color: #f9f9f9;
+      border-radius: 5px;
+    }
+
+    .quick-buttons button {
+      width: auto;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Checkout - !dino</h1>
+</header>
+
+<main>
+  <h2>Carrinho</h2>
+  <div id="cartItems">
+    <p>Seu carrinho está vazio.</p>
+  </div>
+
+  <h3>Adicionar Dinossauro ou Objeto</h3>
+  <input type="text" id="novoItem" placeholder="Nome do dinossauro ou objeto">
+  <button type="button" id="addItemBtn">Adicionar ao carrinho</button>
+
+  <div class="quick-buttons">
+    <h4>Escolha Rápida</h4>
+    <button onclick="addQuickItem('T-Rex')">T-Rex</button>
+    <button onclick="addQuickItem('Pterodáctilo')">Pterodáctilo</button>
+    <button onclick="addQuickItem('Triceratops')">Triceratops</button>
+    <button onclick="addQuickItem('Mosasauro')">Mosasauro</button>
+  </div>
+
+  <h2>Descrição da Encomenda</h2>
+  <form id="checkoutForm">
+    <label for="encomendaTipo">Tipo de encomenda:</label>
+    <select id="encomendaTipo" required>
+      <option value="">Selecione</option>
+      <option value="Pessoa">Pessoa</option>
+      <option value="Objeto">Objeto</option>
+      <option value="Comida">Comida</option>
+      <option value="Outro">Outro</option>
+    </select>
+
+    <label for="encomendaDetalhe">Detalhes da encomenda:</label>
+    <textarea id="encomendaDetalhe" placeholder="Descreva sua encomenda..." rows="4" required></textarea>
+
+    <div class="alert">
+      ⚠️ Atenção: Entregas com dinossauros envolvem riscos, incluindo perda de mercadorias ou acidentes com pessoas. Prossiga com responsabilidade!
+    </div>
+
+    <button type="submit">Finalizar Pedido</button>
+  </form>
+
+  <div id="summary" style="display:none;">
+    <h3>Resumo do Pedido</h3>
+    <p id="summaryCart"></p>
+    <p id="summaryEncomenda"></p>
+    <p id="summaryDate"></p>
+  </div>
+</main>
+
+<script>
+  let cart = [];
+
+  const cartItems = document.getElementById('cartItems');
+  const novoItem = document.getElementById('novoItem');
+  const addItemBtn = document.getElementById('addItemBtn');
+
+  function updateCartDisplay() {
+    if(cart.length === 0){
+      cartItems.innerHTML = "<p>Seu carrinho está vazio.</p>";
+    } else {
+      cartItems.innerHTML = "";
+      cart.forEach((item) => {
+        const div = document.createElement('div');
+        div.textContent = item.name;
+        cartItems.appendChild(div);
+      });
+    }
+  }
+
+  addItemBtn.addEventListener('click', () => {
+    const nome = novoItem.value.trim();
+    if(nome){
+      cart.push({name: nome});
+      updateCartDisplay();
+      novoItem.value = "";
+    } else {
+      alert("Digite o nome do dinossauro ou objeto para adicionar!");
+    }
+  });
+
+  function addQuickItem(name) {
+    cart.push({name});
+    updateCartDisplay();
+  }
+
+  updateCartDisplay();
+
+  document.getElementById('checkoutForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    if(cart.length === 0){
+      alert("Seu carrinho está vazio! Adicione pelo menos um item.");
+      return;
+    }
+
+    const tipo = document.getElementById('encomendaTipo').value;
+    const detalhe = document.getElementById('encomendaDetalhe').value;
+
+    const dias = Math.floor(Math.random() * 7) + 1;
+    const data = new Date();
+    data.setDate(data.getDate() + dias);
+    const dataFormatada = data.toLocaleDateString('pt-BR');
+
+    document.getElementById('summaryCart').textContent = "Dinossauros escolhidos: " + cart.map(c => c.name).join(", ");
+    document.getElementById('summaryEncomenda').textContent = `Encomenda: ${tipo} - ${detalhe}`;
+    document.getElementById('summaryDate').textContent = "Previsão de entrega: " + dataFormatada;
+
+    document.getElementById('summary').style.display = "block";
+
+    alert("Pedido finalizado! Verifique o resumo abaixo.");
+  });
+</script>
+
+</body>
+</html>
